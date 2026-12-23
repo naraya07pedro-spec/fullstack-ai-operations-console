@@ -107,6 +107,7 @@ npx playwright install --with-deps chromium
 npm run test:e2e
 npm run security:secrets
 npm run security:audit
+npm run evidence:summary
 npm run evidence:check
 ```
 
