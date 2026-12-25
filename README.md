@@ -16,7 +16,6 @@ The integration is an explicit **deterministic sandbox** for support-request cla
 
 **Executed verification:** [final reviewed CI run](https://github.com/naraya07pedro-spec/fullstack-ai-operations-console/actions/runs/38337575725) at `654ce3b762f45a126ff844604daf0d830e54bf21`: 58 system checks; 10 native browser cases; 10 Docker browser cases; 10 Docker HTTP smoke checks. This is a specific tested revision, not a claim that all later revisions or a hosted application passed.
 
-
 **Review the operational safety boundary:** [post-merge CI](https://github.com/naraya07pedro-spec/fullstack-ai-operations-console/actions/runs/51364243841) at `e63d17e461f908e85c009db0a5fd7b29a993475a` passed both system and container jobs. Three useful source-level checks from that tested revision:
 
 - [Duplicate execution admission](https://github.com/naraya07pedro-spec/fullstack-ai-operations-console/blob/e63d17e461f908e85c009db0a5fd7b29a993475a/tests/integration/system.test.ts#L335-L374): repeated requests return the same run, changed input returns HTTP 409, eight concurrent requests create one run, and the same key is scoped by owner.
