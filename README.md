@@ -16,6 +16,14 @@ The integration is an explicit **deterministic sandbox** for support-request cla
 
 **Executed verification:** [final reviewed CI run](https://github.com/naraya07pedro-spec/fullstack-ai-operations-console/actions/runs/38337575725) at `654ce3b762f45a126ff844604daf0d830e54bf21`: 58 system checks; 10 native browser cases; 10 Docker browser cases; 10 Docker HTTP smoke checks. This is a specific tested revision, not a claim that all later revisions or a hosted application passed.
 
+**Review the operational safety boundary:** [post-merge CI](https://github.com/naraya07pedro-spec/fullstack-ai-operations-console/actions/runs/51364243841) at `e63d17e461f908e85c009db0a5fd7b29a993475a` passed both system and container jobs. Three useful source-level checks from that tested revision:
+
+- [Duplicate execution admission](https://github.com/naraya07pedro-spec/fullstack-ai-operations-console/blob/e63d17e461f908e85c009db0a5fd7b29a993475a/tests/integration/system.test.ts#L335-L374): repeated requests return the same run, changed input returns HTTP 409, eight concurrent requests create one run, and the same key is scoped by owner.
+- [Approval boundary](https://github.com/naraya07pedro-spec/fullstack-ai-operations-console/blob/e63d17e461f908e85c009db0a5fd7b29a993475a/tests/integration/system.test.ts#L469-L506): no sandbox HTTP request occurs before approval or after rejection; racing approve/reject calls persist only one decision.
+- [Worker failure and recovery](https://github.com/naraya07pedro-spec/fullstack-ai-operations-console/blob/e63d17e461f908e85c009db0a5fd7b29a993475a/tests/integration/system.test.ts#L555-L618): a stale lease cannot settle a run; killing a real worker during a sandbox HTTP request yields a lost attempt followed by successful recovery and one synthetic ticket.
+
+These checks demonstrate a local deterministic sandbox with process-local provider deduplication, not a general exactly-once guarantee or production service.
+
 ![Authentic dashboard with synthetic test records](https://raw.githubusercontent.com/naraya07pedro-spec/evan-naraya-portfolio/main/assets/projects/operations-console/dashboard.png)
 
 ## Review
