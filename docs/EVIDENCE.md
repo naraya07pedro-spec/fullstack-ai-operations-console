@@ -18,6 +18,16 @@ Implementation and executed verification are separated. The links below identify
 | Ephemeral credential masks and sanitized container log artifacts      | [CI generator](../scripts/ci-credentials.mjs), [collector](../scripts/collect-container-evidence.mjs)            | [Executed CI security regression tests](../tests/unit/ci-security.test.ts)                             |
 | Formatting, lint and strict compilation                               | [ESLint configuration](../eslint.config.mjs), [runtime TypeScript configuration](../tsconfig.runtime.json)       | CI steps and local executable checks                                                                   |
 
+## Authorization negative paths in one minute
+
+The [post-merge CI run 51728501395](https://github.com/naraya07pedro-spec/fullstack-ai-operations-console/actions/runs/51728501395) passed the native system and container jobs at `c0e9e0d98bcf2bcbd81c4dbc0d3c2f8c1ded0a0f`. Inspect the following small tests at that exact revision:
+
+- [Session and cross-origin controls](https://github.com/naraya07pedro-spec/fullstack-ai-operations-console/blob/c0e9e0d98bcf2bcbd81c4dbc0d3c2f8c1ded0a0f/tests/integration/system.test.ts#L127-L186): the database stores the token hash rather than the raw cookie, and requests with missing CSRF, foreign origin, revoked, expired, or forged sessions are rejected.
+- [Role enforcement](https://github.com/naraya07pedro-spec/fullstack-ai-operations-console/blob/c0e9e0d98bcf2bcbd81c4dbc0d3c2f8c1ded0a0f/tests/integration/system.test.ts#L187-L215): a viewer receives HTTP 403 for all six tested workflow and execution mutations.
+- [Owner boundary](https://github.com/naraya07pedro-spec/fullstack-ai-operations-console/blob/c0e9e0d98bcf2bcbd81c4dbc0d3c2f8c1ded0a0f/tests/integration/system.test.ts#L216-L243): another authenticated operator sees no private workflow/run records and gets HTTP 404 when trying to read or mutate the owner's records directly.
+
+These are synthetic API/database tests at a specific revision. They do not establish security certification, real customer data isolation or protection against every attack.
+
 ## Current revision versus historical snapshots
 
 `docs/VERIFICATION.json` and `docs/CI_VERIFICATION.json` remain **dated historical records**, not assertions that older tests covered new source. The CI system job now generates `artifacts/verification-current.json` **after** native PostgreSQL tests, browser tests and dependency audit. It binds the checked-out merge/source SHA, PR head SHA, GitHub run ID, test and browser counts, current source-file inventory and hashes, and unchanged screenshot hashes. `npm run evidence:check` verifies this generated manifest instead of silently treating the 12 November 2026 snapshot as current. The CI artifact retains the generated result for independent inspection. This is executed test-environment evidence, never a claim of customer deployment or exactly-once effects.
