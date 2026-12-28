@@ -24,6 +24,14 @@ The integration is an explicit **deterministic sandbox** for support-request cla
 
 These checks demonstrate a local deterministic sandbox with process-local provider deduplication, not a general exactly-once guarantee or production service.
 
+**Review the browser behavior:** [26 December CI run 51932583812](https://github.com/naraya07pedro-spec/fullstack-ai-operations-console/actions/runs/51932583812) passed both the native and container browser checks at `24d72f84acc1aadc1694a6e91b63818853890c32`. Inspect three exact source paths:
+
+- [Approval, failure, retry and rejection](https://github.com/naraya07pedro-spec/fullstack-ai-operations-console/blob/24d72f84acc1aadc1694a6e91b63818853890c32/tests/e2e/console.spec.ts#L84-L122): the browser observes approval before output, an upstream failure followed by successful retry, a rejected run without output, and no page errors or horizontal overflow.
+- [Pagination and hostile input](https://github.com/naraya07pedro-spec/fullstack-ai-operations-console/blob/24d72f84acc1aadc1694a6e91b63818853890c32/tests/e2e/console.spec.ts#L158-L205): 31 runs exercise older-page stability during polling, status filtering, and literal rendering of script-like input without executing it.
+- [Keyboard and dialog focus](https://github.com/naraya07pedro-spec/fullstack-ai-operations-console/blob/24d72f84acc1aadc1694a6e91b63818853890c32/tests/e2e/console.spec.ts#L206-L222): with reduced motion enabled, opening the run dialog focuses its input; Escape closes it and restores focus to the launch control.
+
+These Playwright cases drive the real local UI and API against synthetic records; they are not a hosted product or accessibility certification.
+
 ![Authentic dashboard with synthetic test records](https://raw.githubusercontent.com/naraya07pedro-spec/evan-naraya-portfolio/main/assets/projects/operations-console/dashboard.png)
 
 ## Review
