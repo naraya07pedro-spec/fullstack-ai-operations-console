@@ -68,7 +68,7 @@
   },
   "overrides": {
     "deepmerge-ts": "^8.0.0",
-    "minimatch": "11.0.19",
+    "minimatch": "11.0.25",
     "cross-spawn": "7.1.2",
     "@prisma/config": {
       "effect": "3.22.6"
