@@ -24,6 +24,8 @@ The integration is an explicit **deterministic sandbox** for support-request cla
 
 These checks demonstrate a local deterministic sandbox with process-local provider deduplication, not a general exactly-once guarantee or production service.
 
+**Review access control:** [viewer and cross-owner isolation tests](https://github.com/naraya07pedro-spec/fullstack-ai-operations-console/blob/304f849e9a3c200871e91a8d1ae794dd20a430f7/tests/integration/system.test.ts#L187-L243) verify six viewer mutation routes return HTTP 403; cross-owner workflow and run lists are empty, the waiting-approval count is zero, and five direct requests return HTTP 404. [Historical system and container CI](https://github.com/naraya07pedro-spec/fullstack-ai-operations-console/actions/runs/52221578286) passed at that pinned revision. These are synthetic integration checks.
+
 **Review the browser behavior:** [26 December CI run 51932583812](https://github.com/naraya07pedro-spec/fullstack-ai-operations-console/actions/runs/51932583812) passed both the native and container browser checks at `24d72f84acc1aadc1694a6e91b63818853890c32`. Inspect three exact source paths:
 
 - [Approval, failure, retry and rejection](https://github.com/naraya07pedro-spec/fullstack-ai-operations-console/blob/24d72f84acc1aadc1694a6e91b63818853890c32/tests/e2e/console.spec.ts#L84-L122): the browser observes approval before output, an upstream failure followed by successful retry, a rejected run without output, and no page errors or horizontal overflow.
